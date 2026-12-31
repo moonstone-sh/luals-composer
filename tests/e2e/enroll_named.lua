@@ -1,8 +1,8 @@
 --[[
   Drive REAL enrollment against a REAL workspace, for tests/e2e/verify_named.sh.
 
-    usage: moon exec lua -- tests/e2e/enroll_named.lua <workspace> named|typed
-           moon exec lua -- tests/e2e/enroll_named.lua <ws-named> both <ws-typed>
+    usage: moon exec -- lua tests/e2e/enroll_named.lua <workspace> named|typed
+           moon exec -- lua tests/e2e/enroll_named.lua <ws-named> both <ws-typed>
 
   `named` passes nothing but each package's name and lets the package's own
   luals-plugin.lua supply the rest. `typed` hand-types the identical descriptor

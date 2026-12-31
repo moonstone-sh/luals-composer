@@ -2,7 +2,7 @@ manifest_version = 2
 
 [package]
 name = "moonstone/luals-composer"
-version = "0.2.1"
+version = "0.2.2"
 kind = "lib"
 description = "Register and compose LuaLS plugins in one workspace"
 
@@ -10,12 +10,6 @@ description = "Register and compose LuaLS plugins in one workspace"
 name = "lua"
 version = "5.4"
 abi = "5.4"
-
-[scripts]
-test = "lua tests/runner.lua"
-test-e2e = "bash tests/e2e/verify.sh"
-test-e2e-named = "bash tests/e2e/verify_named.sh"
-package = "moon exec ballad -- play partiture.lua"
 
 [[dependencies]]
 name = "moonstone/alter"

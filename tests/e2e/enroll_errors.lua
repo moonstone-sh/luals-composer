@@ -1,7 +1,7 @@
 --[[
   The real error path for name-based enrollment.
 
-    usage: moon exec lua -- tests/e2e/enroll_errors.lua <workspace>
+    usage: moon exec -- lua tests/e2e/enroll_errors.lua <workspace>
 
   Every case here must fail with a structured error whose message tells the
   caller what to do next, and must leave the workspace untouched.
