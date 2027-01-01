@@ -178,7 +178,7 @@ errors are contained and logged. The loader isolates hook globals but shares
   configuration, validation, loading, dispatch, and diff composition.
 - `tests/`: unit tests and real LuaLS composition fixtures.
 
-Run `moon run test`, `moon run test-e2e`, `moon run test-e2e-named`, and
-`moon run package`. Packaging must retain both the public `luals_composer.lua` file and executable
+Run `moon run tests/runner.lua`, `moon exec -- bash tests/e2e/verify.sh`, `moon exec -- bash tests/e2e/verify_named.sh`, and
+`moon exec -- ballad play partiture.lua`. Packaging must retain both the public `luals_composer.lua` file and executable
 `luals_composer/init.lua` file. See [REGISTRY_README.md](REGISTRY_README.md) for
 the installable package instructions.

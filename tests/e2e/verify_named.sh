@@ -184,7 +184,7 @@ echo "        and the same three hand-typed the pre-self-description way."
 echo "        Both runs share ONE process so that Lua's per-process string hash"
 echo "        seed — which decides the key order Composer serialises descriptors"
 echo "        in — is held constant. See enroll_named.lua."
-( cd "$PKG" && moon exec lua -- tests/e2e/enroll_named.lua "$OUT/ws-named" both "$OUT/ws-typed" )
+( cd "$PKG" && moon exec -- lua tests/e2e/enroll_named.lua "$OUT/ws-named" both "$OUT/ws-typed" )
 
 echo
 echo "=========== the .luarc.json name-based enrollment wrote ==========="
@@ -230,7 +230,7 @@ PY
 echo
 echo "=========== re-enrolling by name is a no-op (changed=false, no churn) ==========="
 before="$(md5 -q "$OUT/ws-named/luals-composer.json" 2>/dev/null || md5sum "$OUT/ws-named/luals-composer.json" | cut -d' ' -f1)"
-( cd "$PKG" && moon exec lua -- tests/e2e/enroll_named.lua "$OUT/ws-named" named )
+( cd "$PKG" && moon exec -- lua tests/e2e/enroll_named.lua "$OUT/ws-named" named )
 after="$(md5 -q "$OUT/ws-named/luals-composer.json" 2>/dev/null || md5sum "$OUT/ws-named/luals-composer.json" | cut -d' ' -f1)"
 [ "$before" = "$after" ] && echo "  registry bytes unchanged by re-enrollment" \
   || { echo "FAIL: re-enrollment rewrote the registry"; exit 1; }
@@ -254,7 +254,7 @@ echo
 echo "=========== ERROR PATH — a name with no manifest ==========="
 echo "expect: a structured error naming the missing file and both remedies,"
 echo "        and a workspace left completely untouched."
-( cd "$PKG" && moon exec lua -- tests/e2e/enroll_errors.lua "$OUT/ws-errors" )
+( cd "$PKG" && moon exec -- lua tests/e2e/enroll_errors.lua "$OUT/ws-errors" )
 
 echo
 echo "=========== transport messages from the LuaLS log ==========="
